@@ -7,18 +7,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ghost Climb" />
-  <title>Zainstaluj Ghost Climb</title>
+  <title>Zainstaluj Ghost Climb (PWA)</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 10%, rgba(19, 64, 116, 0.65), #090d16 70%);
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #134074 0%, #090d16 65%);
       color: #f8fafc;
       display: flex;
       align-items: center;
@@ -26,256 +26,267 @@
       padding: 20px;
     }
 
-    .card {
+    .box {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px;
-      padding: 28px 22px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      text-align: center;
+      gap: 16px;
     }
 
     .badge {
-      align-self: center;
+      align-self: flex-start;
       background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.4);
+      border: 1px solid rgba(125, 211, 252, 0.35);
       color: #bae6fd;
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 4px 12px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
-    .icon-box {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    .icon-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .subtitle {
-      font-size: 14px;
+    .sub {
+      font-size: 13.5px;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .btn-install {
-      width: 100%;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #052e16;
-      border: none;
+    .stat {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 15px 20px;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.35);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      padding: 12px;
     }
 
-    .btn-install:hover {
+    .stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fde047;
+      margin-top: 2px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
-      filter: brightness(1.05);
+      filter: brightness(1.06);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-install {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.35);
     }
 
     .btn-play {
-      width: 100%;
-      background: rgba(30, 41, 59, 0.95);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 13px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-block;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
     }
 
-    .btn-play:hover {
-      transform: translateY(-1px);
-      border-color: rgba(125, 211, 252, 0.5);
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .status-box {
+    .status-note {
+      font-size: 12.5px;
+      color: #86efac;
+      background: rgba(20, 83, 45, 0.35);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 14px;
+      padding: 11px 13px;
+      line-height: 1.4;
+    }
+
+    .guide {
       background: rgba(30, 41, 59, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #fde047;
-      line-height: 1.45;
-    }
-
-    .steps-card {
-      text-align: left;
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      padding: 14px 16px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       font-size: 12.5px;
       color: #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
-    .steps-card strong {
+    .guide strong {
       color: #f8fafc;
     }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main class="box">
     <div class="badge">Ghost Climb • Aplikacja PWA</div>
-
-    <div class="icon-box" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stop-color="#0b2545"/>
-            <stop offset="55%" stop-color="#134074"/>
-            <stop offset="100%" stop-color="#0f766e"/>
-          </linearGradient>
-          <radialGradient id="aura" cx="50%" cy="46%" r="42%">
-            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-        </defs>
-        <rect width="192" height="192" rx="44" fill="url(#bg)"/>
-        <circle cx="96" cy="92" r="64" fill="url(#aura)"/>
-        <path d="M132 146 L154 134" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
-        <ellipse cx="156" cy="130" rx="11" ry="6" transform="rotate(-24 156 130)" fill="#4ade80"/>
-        <g transform="translate(96, 94) rotate(-8)">
-          <path d="M-36 0 A36 36 0 0 1 36 0 L36 38 Q24 48 12 36 Q0 50 -12 36 Q-24 48 -36 38 Z" fill="url(#gh)" stroke="#e2e8f0" stroke-width="2.5"/>
-          <ellipse cx="-12" cy="-2" rx="5.5" ry="8" fill="#0f172a"/>
-          <ellipse cx="14" cy="-2" rx="5.5" ry="8" fill="#0f172a"/>
-          <circle cx="-10" cy="-4.5" r="2.2" fill="#ffffff"/>
-          <circle cx="16" cy="-4.5" r="2.2" fill="#ffffff"/>
-          <ellipse cx="-21" cy="7" rx="5" ry="3" fill="#fda4af" opacity="0.7"/>
-          <ellipse cx="23" cy="7" rx="5" ry="3" fill="#fda4af" opacity="0.7"/>
-        </g>
-        <circle cx="44" cy="48" r="10" fill="#facc15" stroke="#fef9c3" stroke-width="2.5"/>
-      </svg>
-    </div>
-
-    <h1>Ghost Climb</h1>
-    <p class="subtitle">
-      Zainstaluj grę na ekranie głównym telefonu lub komputera albo uruchom ją od razu w przeglądarce.
+    <h1>Zainstaluj Ghost Climb</h1>
+    <p class="sub">
+      Dodaj grę na ekran główny telefonu lub komputera, aby uruchamiać ją szybciej na pełnym ekranie.
     </p>
 
-    <div class="actions">
-      <button class="btn-install" id="installBtn" type="button">⬇️ Zainstaluj Ghost Climb</button>
-      <a class="btn-play" href="./index.html">▶ Zagraj w przeglądarce</a>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Zapisane monety</div>
+        <div class="stat-val" id="savedCoins">0 🪙</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Najlepszy wynik</div>
+        <div class="stat-val" id="savedBest">0 pkt</div>
+      </div>
     </div>
 
-    <div class="status-box" id="statusBox">
+    <button class="btn btn-install" id="installBtn" disabled>
+      ⬇️ ZAINSTALUJ APLIKACJĘ
+    </button>
+
+    <div class="status-note" id="installStatus">
       Sprawdzanie możliwości instalacji w przeglądarce...
     </div>
 
-    <div class="steps-card">
-      <div><strong>Android / Chrome / Edge:</strong> kliknij przycisk <strong>Zainstaluj Ghost Climb</strong> lub wybierz w menu przeglądarki opcję <em>Dodaj do ekranu głównego</em> / <em>Zainstaluj aplikację</em>.</div>
-      <div><strong>iPhone / iPad (Safari):</strong> otwórz <strong>Udostępnij</strong> (kwadrat ze strzałką) i wybierz <strong>Do ekranu początkowego</strong>.</div>
+    <a class="btn btn-play" href="./index.html">▶ OTÓRZ GRĘ (INDEX.HTML)</a>
+    <button class="btn btn-ghost" id="reloadBtn" type="button">🔄 Odśwież status</button>
+
+    <div class="guide">
+      <div><strong>Android / Chrome / Edge:</strong> Kliknij „Zainstaluj aplikację” lub wybierz z menu przeglądarki <em>Zainstaluj aplikację / Dodaj do ekranu głównego</em>.</div>
+      <div><strong>iPhone / iPad (Safari):</strong> Kliknij przycisk <em>Udostępnij</em> (kwadrat ze strzałką w górę), a następnie <em>Do ekranu początkowego</em>.</div>
     </div>
   </main>
 
   <script>
     (() => {
+      const STORAGE_KEY = "ghost_climb_save_v1";
       const installBtn = document.getElementById("installBtn");
-      const statusBox = document.getElementById("statusBox");
+      const installStatus = document.getElementById("installStatus");
+      const savedCoinsEl = document.getElementById("savedCoins");
+      const savedBestEl = document.getElementById("savedBest");
+      const reloadBtn = document.getElementById("reloadBtn");
+
       let deferredPrompt = null;
 
-      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
+      function readSaveStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { coins: 0, bestScore: 0 };
+          const d = JSON.parse(raw);
+          return {
+            coins: Number.isFinite(d.coins) ? Math.max(0, Math.floor(d.coins)) : 0,
+            bestScore: Number.isFinite(d.bestScore) ? Math.max(0, Math.floor(d.bestScore)) : 0
+          };
+        } catch (_) {
+          return { coins: 0, bestScore: 0 };
+        }
+      }
 
-      function updateStatus() {
-        if (isStandalone) {
-          statusBox.textContent = "Ghost Climb działa już jako zainstalowana aplikacja.";
-          installBtn.textContent = "✓ Zainstalowano — Otwórz grę";
+      function refreshSaveStats() {
+        const st = readSaveStats();
+        savedCoinsEl.textContent = `${st.coins} 🪙`;
+        savedBestEl.textContent = `${st.bestScore} pkt`;
+      }
+
+      function isStandaloneMode() {
+        return (
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function updateInstallUi() {
+        if (isStandaloneMode()) {
+          installBtn.disabled = true;
+          installBtn.textContent = "✓ APLIKACJA JEST JUŻ ZAINSTALOWANA";
+          installStatus.textContent = "Grasz już w trybie zainstalowanej aplikacji (standalone).";
           return;
         }
+
         if (deferredPrompt) {
-          statusBox.textContent = "Przeglądarka obsługuje szybką instalację — kliknij przycisk „Zainstaluj Ghost Climb”.";
+          installBtn.disabled = false;
+          installBtn.textContent = "⬇️ ZAINSTALUJ APLIKACJĘ";
+          installStatus.textContent = "Aplikacja jest gotowa do zainstalowania jednym kliknięciem.";
           return;
         }
-        if (isIos) {
-          statusBox.textContent = "Na iPhone/iPad kliknij „Udostępnij”, a następnie „Do ekranu początkowego”.";
-          return;
-        }
-        statusBox.textContent = "Jeśli okno instalacji nie pojawi się od razu, użyj menu przeglądarki → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.";
+
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        installBtn.disabled = true;
+        installBtn.textContent = "ℹ️ INSTALACJA PRZEZ MENU PRZEGLĄDARKI";
+        installStatus.textContent = isIos
+          ? "Na iOS użyj przycisku Udostępnij → Do ekranu początkowego."
+          : "Przeglądarka nie zgłosiła jeszcze monitu — możesz też zainstalować grę z menu przeglądarki lub otworzyć ją bezpośrednio w index.html.";
       }
 
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        updateStatus();
+        updateInstallUi();
       });
 
       window.addEventListener("appinstalled", () => {
         deferredPrompt = null;
-        statusBox.textContent = "Gra Ghost Climb została zainstalowana na urządzeniu.";
-        installBtn.textContent = "✓ Zainstalowano — Otwórz grę";
+        updateInstallUi();
       });
 
       installBtn.addEventListener("click", async () => {
-        if (isStandalone) {
-          window.location.href = "./index.html";
-          return;
-        }
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const choice = await deferredPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            statusBox.textContent = "Instalacja rozpoczęta! Ikona Ghost Climb pojawi się na ekranie głównym.";
-          } else {
-            statusBox.textContent = "Instalacja została anulowana. Możesz spróbować ponownie w dowolnym momencie.";
-          }
-          deferredPrompt = null;
-          return;
-        }
-        if (isIos) {
-          statusBox.textContent = "W Safari kliknij ikonę „Udostępnij” na dole ekranu i wybierz „Do ekranu początkowego”.";
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          installStatus.textContent = "Instalacja została zaakceptowana.";
         } else {
-          statusBox.textContent = "Otwórz menu przeglądarki (⋮ lub ikonę instalacji w pasku adresu) i wybierz „Zainstaluj aplikację”.";
+          installStatus.textContent = "Instalacja została anulowana. Możesz spróbować ponownie.";
         }
+        deferredPrompt = null;
+        updateInstallUi();
       });
 
-      updateStatus();
+      reloadBtn.addEventListener("click", () => {
+        refreshSaveStats();
+        updateInstallUi();
+      });
+
+      refreshSaveStats();
+      updateInstallUi();
     })();
   </script>
 </body>
