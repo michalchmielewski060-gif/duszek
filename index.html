@@ -2852,16 +2852,12 @@
           ctx.stroke();
           ctx.fillStyle = "#ef4444";
           ctx.beginPath();
-          mCtxMoveTo(ctx, 21, -3, 29, 2, 21, 7);
+          ctx.moveTo(21, -3);
+          ctx.lineTo(29, 2);
+          ctx.lineTo(21, 7);
+          ctx.closePath();
+          ctx.fill();
           ctx.restore();
-        }
-
-        function mCtxMoveTo(c, x1, y1, x2, y2, x3, y3) {
-          c.moveTo(x1, y1);
-          c.lineTo(x2, y2);
-          c.lineTo(x3, y3);
-          c.closePath();
-          c.fill();
         }
 
         const bodyGrad = ctx.createLinearGradient(-22, -32, 24, 28);
