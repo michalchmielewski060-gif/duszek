@@ -1367,7 +1367,7 @@
       const PLN_SKIN_PRICE = "15,00 PLN";
 
       // Adres backendu płatności (zostaw pusty "" na czas lokalnego podglądu; po wdrożeniu backendu wpisz np. "https://api.twojadomena.pl")
-      const PAYMENT_API_BASE = window.PAYMENT_API_BASE || "";
+      const PAYMENT_API_BASE = window.PAYMENT_API_BASE || window.location.origin;
 
       function getOrCreatePlayerId() {
         try {
