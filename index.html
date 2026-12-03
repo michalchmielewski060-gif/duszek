@@ -475,9 +475,9 @@
       color: #fde047;
     }
 
-    .item-status.pln-price {
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.35);
+    .item-status.coin-price {
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
     .item-status.equipped {
@@ -851,7 +851,7 @@
 
     .home-noads-box {
       background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.35);
       border-radius: 18px;
       padding: 11px 14px;
       display: flex;
@@ -869,7 +869,7 @@
     .home-noads-title {
       font-size: 13px;
       font-weight: 900;
-      color: #7dd3fc;
+      color: #fde047;
     }
 
     .home-noads-desc {
@@ -877,15 +877,15 @@
       color: #94a3b8;
     }
 
-    .home-pln-skins-grid {
+    .home-coin-skins-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .home-pln-skin-card {
+    .home-coin-skin-card {
       background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(125, 211, 252, 0.32);
+      border: 1px solid rgba(250, 204, 21, 0.32);
       border-radius: 16px;
       padding: 10px;
       display: flex;
@@ -908,8 +908,8 @@
     }
 
     .noads-buy-btn {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #ffffff;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #090d16;
       border: none;
       border-radius: 11px;
       padding: 8px 11px;
@@ -917,7 +917,7 @@
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.32);
     }
 
     .noads-buy-btn.owned {
@@ -925,7 +925,7 @@
       color: #4ade80;
       border: 1px solid rgba(74, 222, 128, 0.45);
       box-shadow: none;
-      cursor: default;
+      cursor: pointer;
     }
 
     .settings-panel {
@@ -989,7 +989,7 @@
       width: 100%;
       max-width: 390px;
       background: linear-gradient(165deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.99));
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
       border-radius: 24px;
       padding: 22px 20px;
       box-shadow: 0 26px 75px rgba(0, 0, 0, 0.85);
@@ -1000,9 +1000,9 @@
 
     .checkout-tag {
       align-self: flex-start;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.35);
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 10px;
@@ -1039,36 +1039,6 @@
       color: #fde047;
     }
 
-    .checkout-methods {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .method-chip {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #e2e8f0;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .method-chip.active {
-      border-color: #38bdf8;
-      background: rgba(2, 132, 199, 0.25);
-      color: #bae6fd;
-    }
-
-    .checkout-note {
-      font-size: 11px;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
-
     .checkout-error {
       font-size: 11.5px;
       color: #fda4af;
@@ -1083,13 +1053,19 @@
       display: block;
     }
 
+    .checkout-note {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
     .checkout-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .btn-pay-pln {
+    .btn-pay-coins {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #052e16;
       border: none;
@@ -1101,7 +1077,7 @@
       box-shadow: 0 12px 26px rgba(34, 197, 94, 0.35);
     }
 
-    .btn-cancel-pln {
+    .btn-cancel-coins {
       background: rgba(51, 65, 85, 0.85);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1124,7 +1100,7 @@
         <div class="pill" id="scorePill" style="display:none;">⭐ <span id="scoreVal">0</span> (<span id="comboVal">x1</span>)</div>
         <div class="pill life" id="lifePill" style="display:none;">❤️ <span id="lifeVal">1</span></div>
         <div class="pill shield" id="shieldPill" style="display:none;">🛡️ Tarcza</div>
-        <div class="pill noads" id="noAdsBadge" style="display:none;">✨ Bez reklam</div>
+        <div class="pill noads" id="noAdsBadge" style="display:none;">✨ Bez reklam (7d)</div>
       </div>
 
       <div class="hud-actions-cluster">
@@ -1167,22 +1143,22 @@
 
       <div class="home-noads-box">
         <div class="home-noads-info">
-          <div class="home-noads-title">🚫 Brak reklam w grze</div>
-          <div class="home-noads-desc">Zakup na stałe • 19,99 PLN</div>
+          <div class="home-noads-title">🚫 Brak reklam na 7 dni</div>
+          <div class="home-noads-desc" id="homeNoAdsStatusDesc">Koszt: 1250 monet • 7 dni</div>
         </div>
-        <button class="noads-buy-btn" id="buyNoAdsBtn">19,99 PLN</button>
+        <button class="noads-buy-btn" id="buyNoAdsBtn">1250 🪙</button>
       </div>
 
-      <div class="home-pln-skins-grid">
-        <div class="home-pln-skin-card">
+      <div class="home-coin-skins-grid">
+        <div class="home-coin-skin-card">
           <canvas class="home-mini-canvas" id="homeAngelCanvas" width="68" height="68"></canvas>
           <div class="home-skin-label">😇 Anioł</div>
-          <button class="noads-buy-btn" id="homeBuyAngelBtn">15,00 PLN</button>
+          <button class="noads-buy-btn" id="homeBuyAngelBtn">2500 🪙</button>
         </div>
-        <div class="home-pln-skin-card">
+        <div class="home-coin-skin-card">
           <canvas class="home-mini-canvas" id="homeDemonCanvas" width="68" height="68"></canvas>
           <div class="home-skin-label">😈 Demon</div>
-          <button class="noads-buy-btn" id="homeBuyDemonBtn">15,00 PLN</button>
+          <button class="noads-buy-btn" id="homeBuyDemonBtn">2500 🪙</button>
         </div>
       </div>
 
@@ -1207,27 +1183,22 @@
     </div>
   </div>
 
-  <!-- Modal płatności w PLN -->
+  <!-- Potwierdzenie zakupu za monety -->
   <div class="checkout-backdrop" id="checkoutModal">
     <div class="checkout-card">
-      <div class="checkout-tag">Bezpieczna płatność • PLN</div>
+      <div class="checkout-tag">Zakup za monety</div>
       <div class="checkout-item-title" id="checkoutTitle">Anioł</div>
       <div class="checkout-price-box">
-        <span class="checkout-price-label">Do zapłaty:</span>
-        <span class="checkout-price-val" id="checkoutPrice">15,00 PLN</span>
-      </div>
-      <div class="checkout-methods" id="checkoutMethods">
-        <div class="method-chip active" data-method="BLIK / P24">BLIK / Przelew</div>
-        <div class="method-chip" data-method="Karta">Karta</div>
-        <div class="method-chip" data-method="Portfel">Apple / Google Pay</div>
+        <span class="checkout-price-label">Koszt:</span>
+        <span class="checkout-price-val" id="checkoutPrice">2500 🪙</span>
       </div>
       <div class="checkout-error" id="checkoutError"></div>
       <div class="checkout-note" id="checkoutNote">
-        Zostaniesz przekierowany na bezpieczną stronę płatności. Po opłaceniu wrócisz tutaj, a zakup odblokuje się automatycznie.
+        Monety zostaną odjęte z Twojego konta w grze, a przedmiot odblokuje się od razu.
       </div>
       <div class="checkout-actions">
-        <button class="btn-pay-pln" id="confirmPlnPayBtn">Przejdź do płatności PLN</button>
-        <button class="btn-cancel-pln" id="cancelPlnPayBtn">Anuluj</button>
+        <button class="btn-pay-coins" id="confirmCoinPayBtn">Kup za monety</button>
+        <button class="btn-cancel-coins" id="cancelCoinPayBtn">Anuluj</button>
       </div>
     </div>
   </div>
@@ -1239,12 +1210,12 @@
         <div class="milestone-ad-badge">Reklama własna • Co 10 zgonów</div>
         <div class="milestone-ad-timer" id="milestoneAdTimer">5s</div>
       </div>
-      <div class="milestone-ad-title">🚫 Wyłącz reklamy na stałe!</div>
+      <div class="milestone-ad-title">🚫 Wyłącz reklamy na 7 dni!</div>
       <div class="milestone-ad-desc">
-        Masz już <strong id="milestoneDeathsCount">10</strong> zgonów na koncie. Kup <strong>Brak reklam</strong> za <strong>19,99 PLN</strong>, aby grać bez żadnych przerw.
+        Masz już <strong id="milestoneDeathsCount">10</strong> zgonów na koncie. Kup <strong>Brak reklam na 7 dni</strong> za <strong>1250 monet</strong>, aby grać bez reklam przez tydzień.
       </div>
       <div class="milestone-ad-actions">
-        <button class="btn-milestone-buy" id="milestoneBuyNoAdsBtn">Kup Brak reklam • 19,99 PLN</button>
+        <button class="btn-milestone-buy" id="milestoneBuyNoAdsBtn">Brak reklam (7d) • 1250 🪙</button>
         <button class="btn-milestone-close" id="milestoneCloseBtn" disabled>Zamknij za 5s</button>
       </div>
     </div>
@@ -1252,16 +1223,16 @@
 
   <div class="lobby-hint" id="lobbyHint">Kliknij portal PLAY na drzewie lub A / D / Strzałki</div>
 
-  <!-- Własna reklama promująca zakup braku reklam -->
+  <!-- Własna reklama promująca zakup braku reklam za monety -->
   <div class="house-ad-banner" id="houseAdBanner">
     <div class="house-ad-left">
       <div class="house-ad-tag">Reklama własna • Duszek 2.5D</div>
-      <div class="house-ad-text">Masz dość reklam? Wyłącz je na stałe za 19,99 PLN!</div>
+      <div class="house-ad-text">Wyłącz reklamy na 7 dni za 1250 monet!</div>
     </div>
-    <button class="house-ad-cta" id="houseAdCtaBtn">Wyłącz reklamy</button>
+    <button class="house-ad-cta" id="houseAdCtaBtn">1250 🪙</button>
   </div>
 
-  <button class="corner-round-btn" id="skinsRoundBtn" title="Skiny duszków (monety oraz 15 PLN)">
+  <button class="corner-round-btn" id="skinsRoundBtn" title="Skiny duszków za monety">
     <span class="corner-icon">👻</span>
     <span class="corner-label">SKINY</span>
   </button>
@@ -1361,28 +1332,10 @@
       }
       setupPwaSupport();
 
-      const STORAGE_KEY = "ghost_climber_25d_save_v12";
-      const PLAYER_ID_KEY = "ghost_climber_25d_player_id_v1";
-      const NO_ADS_PLN = "19,99 PLN";
-      const PLN_SKIN_PRICE = "15,00 PLN";
-
-      // Adres backendu płatności (zostaw pusty "" na czas lokalnego podglądu; po wdrożeniu backendu wpisz np. "https://api.twojadomena.pl")
-      const PAYMENT_API_BASE = window.PAYMENT_API_BASE || window.location.origin;
-
-      function getOrCreatePlayerId() {
-        try {
-          let pid = localStorage.getItem(PLAYER_ID_KEY);
-          if (!pid) {
-            pid = "pl_" + Math.random().toString(36).slice(2, 12) + "_" + Date.now().toString(36);
-            localStorage.setItem(PLAYER_ID_KEY, pid);
-          }
-          return pid;
-        } catch (_) {
-          return "pl_guest";
-        }
-      }
-
-      const playerId = getOrCreatePlayerId();
+      const STORAGE_KEY = "ghost_climber_25d_save_v13";
+      const NO_ADS_COINS_COST = 1250;
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      const PREMIUM_GHOST_COINS_COST = 2500;
 
       const GHOST_SKINS = [
         { id: "classic", name: "Mleczny Duszek", cost: 0, body: "#f8fafc", shade: "#cbd5e1", glow: "#bae6fd", cheek: "#fda4af", acc: "none" },
@@ -1393,8 +1346,8 @@
         { id: "king", name: "Złoty Król", cost: 160, body: "#fde68a", shade: "#d97706", glow: "#facc15", cheek: "#f87171", acc: "crown" },
         { id: "frost", name: "Lodowy Duch", cost: 220, body: "#e0f2fe", shade: "#38bdf8", glow: "#7dd3fc", cheek: "#93c5fd", acc: "crystal" },
         { id: "cosmic", name: "Kosmiczny Duch", cost: 300, body: "#c7d2fe", shade: "#6366f1", glow: "#e879f9", cheek: "#f472b6", acc: "wings" },
-        { id: "angel", name: "Anioł", plnPrice: PLN_SKIN_PRICE, body: "#ffffff", shade: "#e0f2fe", glow: "#fef08a", cheek: "#fda4af", acc: "angel" },
-        { id: "demon", name: "Demon", plnPrice: PLN_SKIN_PRICE, body: "#991b1b", shade: "#450a0a", glow: "#f87171", cheek: "#fb923c", acc: "demon" }
+        { id: "angel", name: "Anioł", cost: PREMIUM_GHOST_COINS_COST, body: "#ffffff", shade: "#e0f2fe", glow: "#fef08a", cheek: "#fda4af", acc: "angel" },
+        { id: "demon", name: "Demon", cost: PREMIUM_GHOST_COINS_COST, body: "#991b1b", shade: "#450a0a", glow: "#f87171", cheek: "#fb923c", acc: "demon" }
       ];
 
       const MAP_THEMES = [
@@ -1510,7 +1463,11 @@
 
       function loadSave() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ghost_climber_25d_save_v11") || localStorage.getItem("ghost_climber_25d_save_v10");
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem("ghost_climber_25d_save_v12") ||
+            localStorage.getItem("ghost_climber_25d_save_v11") ||
+            localStorage.getItem("ghost_climber_25d_save_v10");
           if (!raw) {
             return {
               coins: 0,
@@ -1520,7 +1477,7 @@
               selectedSkin: "classic",
               unlockedMaps: ["emerald"],
               selectedMap: "emerald",
-              noAds: false,
+              noAdsUntil: 0,
               settings: {
                 sound: true,
                 hints: true,
@@ -1529,6 +1486,10 @@
             };
           }
           const parsed = JSON.parse(raw);
+          let noAdsUntil = Number(parsed.noAdsUntil || 0);
+          if (!noAdsUntil && parsed.noAds) {
+            noAdsUntil = Date.now() + SEVEN_DAYS_MS;
+          }
           return {
             coins: Number.isFinite(parsed.coins) ? Math.max(0, Math.floor(parsed.coins)) : 0,
             bestScore: Number.isFinite(parsed.bestScore) ? Math.max(0, Math.floor(parsed.bestScore)) : 0,
@@ -1537,7 +1498,7 @@
             selectedSkin: parsed.selectedSkin || "classic",
             unlockedMaps: Array.isArray(parsed.unlockedMaps) && parsed.unlockedMaps.length ? parsed.unlockedMaps : ["emerald"],
             selectedMap: parsed.selectedMap || "emerald",
-            noAds: Boolean(parsed.noAds),
+            noAdsUntil: Number.isFinite(noAdsUntil) ? noAdsUntil : 0,
             settings: {
               sound: parsed.settings && typeof parsed.settings.sound === "boolean" ? parsed.settings.sound : true,
               hints: parsed.settings && typeof parsed.settings.hints === "boolean" ? parsed.settings.hints : true,
@@ -1553,7 +1514,7 @@
             selectedSkin: "classic",
             unlockedMaps: ["emerald"],
             selectedMap: "emerald",
-            noAds: false,
+            noAdsUntil: 0,
             settings: {
               sound: true,
               hints: true,
@@ -1570,95 +1531,20 @@
         } catch (_) {}
       }
 
-      function applyEntitlementsFromServer(entitlements) {
-        if (!entitlements || typeof entitlements !== "object") return;
-        let changed = false;
-        if (entitlements.noAds && !saveData.noAds) {
-          saveData.noAds = true;
-          changed = true;
-        }
-        if (Array.isArray(entitlements.skins)) {
-          for (const sk of entitlements.skins) {
-            if (!saveData.unlockedSkins.includes(sk)) {
-              saveData.unlockedSkins.push(sk);
-              changed = true;
-            }
-          }
-        }
-        if (changed) {
-          persistSave();
-          syncHud();
-          renderShopDrawer();
-        }
+      function hasActiveNoAds() {
+        return Date.now() < Number(saveData.noAdsUntil || 0);
       }
 
-      async function verifyStripeReturnIfAny() {
-        try {
-          const url = new URL(window.location.href);
-          const checkoutStatus = url.searchParams.get("checkout");
-          const sessionId = url.searchParams.get("session_id");
-          if (checkoutStatus === "success" && sessionId && PAYMENT_API_BASE) {
-            const resp = await fetch(`${PAYMENT_API_BASE}/api/checkout-status?session_id=${encodeURIComponent(sessionId)}&playerId=${encodeURIComponent(playerId)}`);
-            if (resp.ok) {
-              const data = await resp.json();
-              if (data && data.paid && data.productId) {
-                if (data.productId === "no_ads") {
-                  saveData.noAds = true;
-                } else if (data.productId === "angel" || data.productId === "demon") {
-                  if (!saveData.unlockedSkins.includes(data.productId)) {
-                    saveData.unlockedSkins.push(data.productId);
-                  }
-                  saveData.selectedSkin = data.productId;
-                }
-                persistSave();
-                syncHud();
-                renderShopDrawer();
-              }
-            }
-          }
-          if (PAYMENT_API_BASE) {
-            const entResp = await fetch(`${PAYMENT_API_BASE}/api/entitlements?playerId=${encodeURIComponent(playerId)}`);
-            if (entResp.ok) {
-              const entData = await entResp.json();
-              applyEntitlementsFromServer(entData);
-            }
-          }
-          if (checkoutStatus || sessionId) {
-            url.searchParams.delete("checkout");
-            url.searchParams.delete("session_id");
-            window.history.replaceState({}, "", url.toString());
-          }
-        } catch (_) {}
+      function formatRemainingNoAds() {
+        const remMs = Math.max(0, Number(saveData.noAdsUntil || 0) - Date.now());
+        if (remMs <= 0) return "";
+        const totalHours = Math.ceil(remMs / (60 * 60 * 1000));
+        if (totalHours >= 24) {
+          const days = Math.ceil(totalHours / 24);
+          return `${days}d`;
+        }
+        return `${totalHours}h`;
       }
-
-      // Prawdziwa funkcja wywoływana przy płatności w PLN:
-      // 1) Gdy PAYMENT_API_BASE jest ustawiony — tworzy sesję Stripe Checkout na backendzie i przekierowuje gracza do płatności.
-      // 2) Gdy PAYMENT_API_BASE nie jest jeszcze ustawiony — zwraca true w trybie podglądu (z komunikatem w modalu).
-      window.onRealPlnPurchase = async function (productId, pricePln, paymentMethod) {
-        if (!PAYMENT_API_BASE) {
-          return true;
-        }
-        const resp = await fetch(`${PAYMENT_API_BASE}/api/create-checkout-session`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            productId,
-            pricePln,
-            paymentMethod,
-            playerId,
-            returnUrl: window.location.origin + window.location.pathname
-          })
-        });
-        if (!resp.ok) {
-          throw new Error("Nie udało się utworzyć sesji płatności.");
-        }
-        const data = await resp.json();
-        if (data && data.url) {
-          window.location.href = data.url;
-          return false;
-        }
-        throw new Error("Brak adresu płatności od serwera.");
-      };
 
       function triggerVibrate(ms = 18) {
         if (!saveData.settings.vibration) return;
@@ -1742,6 +1628,7 @@
       const homePlayBtn = document.getElementById("homePlayBtn");
       const homeSettingsBtn = document.getElementById("homeSettingsBtn");
       const homeLobbyBtn = document.getElementById("homeLobbyBtn");
+      const homeNoAdsStatusDescEl = document.getElementById("homeNoAdsStatusDesc");
       const buyNoAdsBtn = document.getElementById("buyNoAdsBtn");
       const homeAngelCanvas = document.getElementById("homeAngelCanvas");
       const homeDemonCanvas = document.getElementById("homeDemonCanvas");
@@ -1756,11 +1643,10 @@
       const checkoutModalEl = document.getElementById("checkoutModal");
       const checkoutTitleEl = document.getElementById("checkoutTitle");
       const checkoutPriceEl = document.getElementById("checkoutPrice");
-      const checkoutMethodsEl = document.getElementById("checkoutMethods");
       const checkoutErrorEl = document.getElementById("checkoutError");
       const checkoutNoteEl = document.getElementById("checkoutNote");
-      const confirmPlnPayBtn = document.getElementById("confirmPlnPayBtn");
-      const cancelPlnPayBtn = document.getElementById("cancelPlnPayBtn");
+      const confirmCoinPayBtn = document.getElementById("confirmCoinPayBtn");
+      const cancelCoinPayBtn = document.getElementById("cancelCoinPayBtn");
 
       const milestoneAdModalEl = document.getElementById("milestoneAdModal");
       const milestoneAdTimerEl = document.getElementById("milestoneAdTimer");
@@ -1768,8 +1654,7 @@
       const milestoneBuyNoAdsBtn = document.getElementById("milestoneBuyNoAdsBtn");
       const milestoneCloseBtn = document.getElementById("milestoneCloseBtn");
 
-      let pendingPlnProduct = null;
-      let selectedPaymentMethod = "BLIK / P24";
+      let pendingCoinProduct = null;
       let previewSkinIndex = Math.max(0, GHOST_SKINS.findIndex(s => s.id === saveData.selectedSkin));
       let milestoneInterval = null;
       let milestoneSecondsLeft = 0;
@@ -1924,70 +1809,61 @@
         return { x, y };
       }
 
-      function openPlnCheckout(product) {
-        pendingPlnProduct = product;
+      function openCoinCheckout(product) {
+        pendingCoinProduct = product;
         checkoutTitleEl.textContent = product.name;
-        checkoutPriceEl.textContent = product.pricePln;
+        checkoutPriceEl.textContent = `${product.cost} 🪙`;
         checkoutErrorEl.classList.remove("visible");
         checkoutErrorEl.textContent = "";
-        checkoutNoteEl.textContent = PAYMENT_API_BASE
-          ? "Po kliknięciu przejdziesz do bramki płatności. Po opłaceniu nastąpi powrót i odblokowanie zakupu."
-          : "Tryb podglądu (brak ustawionego PAYMENT_API_BASE). Po wdrożeniu serwera płatności kliknięcie przekieruje do kasy.";
+        checkoutNoteEl.textContent = `Masz teraz ${saveData.coins} 🪙. Po zakupie odblokujesz: ${product.desc}.`;
         checkoutModalEl.classList.add("open");
       }
 
-      function closePlnCheckout() {
-        pendingPlnProduct = null;
+      function closeCoinCheckout() {
+        pendingCoinProduct = null;
         checkoutErrorEl.classList.remove("visible");
         checkoutModalEl.classList.remove("open");
       }
 
-      checkoutMethodsEl.addEventListener("click", (e) => {
-        const chip = e.target.closest(".method-chip");
-        if (!chip) return;
-        checkoutMethodsEl.querySelectorAll(".method-chip").forEach(el => el.classList.remove("active"));
-        chip.classList.add("active");
-        selectedPaymentMethod = chip.dataset.method || "BLIK / P24";
+      cancelCoinPayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeCoinCheckout();
       });
 
-      cancelPlnPayBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closePlnCheckout();
-      });
-
-      confirmPlnPayBtn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        if (!pendingPlnProduct) return;
-        const prod = pendingPlnProduct;
-        confirmPlnPayBtn.disabled = true;
-        checkoutErrorEl.classList.remove("visible");
-        try {
-          const ok = await (typeof window.onRealPlnPurchase === "function"
-            ? window.onRealPlnPurchase(prod.id, prod.pricePln, selectedPaymentMethod)
-            : true);
-          if (ok) {
-            if (prod.type === "noAds") {
-              saveData.noAds = true;
-              closeMilestoneAd();
-            } else if (prod.type === "skin") {
-              if (!saveData.unlockedSkins.includes(prod.id)) {
-                saveData.unlockedSkins.push(prod.id);
-              }
-              saveData.selectedSkin = prod.id;
-            }
-            persistSave();
-            playTone(480, 960, 0.22, "triangle", 0.1);
-            triggerVibrate(26);
-            syncHud();
-            renderShopDrawer();
-            closePlnCheckout();
-          }
-        } catch (err) {
-          checkoutErrorEl.textContent = (err && err.message) || "Wystąpił błąd płatności. Spróbuj ponownie.";
-          checkoutErrorEl.classList.add("visible");
-        } finally {
-          confirmPlnPayBtn.disabled = false;
+      function applyCoinProductPurchase(prod) {
+        if (saveData.coins < prod.cost) {
+          return `Masz za mało monet (potrzebujesz ${prod.cost} 🪙, masz ${saveData.coins} 🪙).`;
         }
+        saveData.coins -= prod.cost;
+        if (prod.type === "noAds7d") {
+          const baseTime = Math.max(Date.now(), Number(saveData.noAdsUntil || 0));
+          saveData.noAdsUntil = baseTime + SEVEN_DAYS_MS;
+          closeMilestoneAd();
+        } else if (prod.type === "skin") {
+          if (!saveData.unlockedSkins.includes(prod.id)) {
+            saveData.unlockedSkins.push(prod.id);
+          }
+          saveData.selectedSkin = prod.id;
+        }
+        persistSave();
+        playTone(480, 960, 0.22, "triangle", 0.1);
+        triggerVibrate(26);
+        syncHud();
+        renderShopDrawer();
+        return null;
+      }
+
+      confirmCoinPayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!pendingCoinProduct) return;
+        const errMsg = applyCoinProductPurchase(pendingCoinProduct);
+        if (errMsg) {
+          checkoutErrorEl.textContent = errMsg;
+          checkoutErrorEl.classList.add("visible");
+          playTone(190, 140, 0.14, "sawtooth", 0.07);
+          return;
+        }
+        closeCoinCheckout();
       });
 
       function closeMilestoneAd() {
@@ -1999,7 +1875,7 @@
       }
 
       function openMilestoneAd() {
-        if (saveData.noAds) return;
+        if (hasActiveNoAds()) return;
         milestoneSecondsLeft = 5;
         milestoneDeathsCountEl.textContent = String(saveData.deathsCount);
         milestoneAdTimerEl.textContent = `${milestoneSecondsLeft}s`;
@@ -2026,12 +1902,12 @@
 
       milestoneBuyNoAdsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (saveData.noAds) return;
-        openPlnCheckout({
-          type: "noAds",
-          id: "no_ads",
-          name: "Brak reklam w grze",
-          pricePln: NO_ADS_PLN
+        openCoinCheckout({
+          type: "noAds7d",
+          id: "no_ads_7d",
+          name: "Brak reklam na 7 dni",
+          desc: "brak reklam przez 7 dni",
+          cost: NO_ADS_COINS_COST
         });
       });
 
@@ -2043,37 +1919,39 @@
 
       houseAdCtaBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (saveData.noAds) return;
-        openPlnCheckout({
-          type: "noAds",
-          id: "no_ads",
-          name: "Brak reklam w grze",
-          pricePln: NO_ADS_PLN
+        openCoinCheckout({
+          type: "noAds7d",
+          id: "no_ads_7d",
+          name: "Brak reklam na 7 dni",
+          desc: "brak reklam przez 7 dni",
+          cost: NO_ADS_COINS_COST
         });
       });
 
-      function syncHomePlnButtons() {
-        if (saveData.noAds) {
-          buyNoAdsBtn.textContent = "✓ KUPIONO";
-          buyNoAdsBtn.disabled = true;
+      function syncHomeCoinButtons() {
+        const activeNoAds = hasActiveNoAds();
+        if (activeNoAds) {
+          const rem = formatRemainingNoAds();
+          buyNoAdsBtn.textContent = `✓ AKTYWNE (${rem})`;
           buyNoAdsBtn.classList.add("owned");
+          homeNoAdsStatusDescEl.textContent = `Aktywne jeszcze przez ${rem} (+7d za 1250 🪙)`;
         } else {
-          buyNoAdsBtn.textContent = NO_ADS_PLN;
-          buyNoAdsBtn.disabled = false;
+          buyNoAdsBtn.textContent = `${NO_ADS_COINS_COST} 🪙`;
           buyNoAdsBtn.classList.remove("owned");
+          homeNoAdsStatusDescEl.textContent = `Koszt: ${NO_ADS_COINS_COST} monet • 7 dni`;
         }
 
         const angelOwned = saveData.unlockedSkins.includes("angel");
         const angelSelected = saveData.selectedSkin === "angel";
         homeBuyAngelBtn.disabled = false;
         homeBuyAngelBtn.classList.toggle("owned", angelOwned);
-        homeBuyAngelBtn.textContent = angelSelected ? "✓ WYBRANY" : (angelOwned ? "Załóż" : PLN_SKIN_PRICE);
+        homeBuyAngelBtn.textContent = angelSelected ? "✓ WYBRANY" : (angelOwned ? "Załóż" : `${PREMIUM_GHOST_COINS_COST} 🪙`);
 
         const demonOwned = saveData.unlockedSkins.includes("demon");
         const demonSelected = saveData.selectedSkin === "demon";
         homeBuyDemonBtn.disabled = false;
         homeBuyDemonBtn.classList.toggle("owned", demonOwned);
-        homeBuyDemonBtn.textContent = demonSelected ? "✓ WYBRANY" : (demonOwned ? "Załóż" : PLN_SKIN_PRICE);
+        homeBuyDemonBtn.textContent = demonSelected ? "✓ WYBRANY" : (demonOwned ? "Załóż" : `${PREMIUM_GHOST_COINS_COST} 🪙`);
       }
 
       function syncSettingsUi() {
@@ -2086,7 +1964,7 @@
         toggleVibBtn.textContent = saveData.settings.vibration ? "WŁ." : "WYŁ.";
         toggleVibBtn.classList.toggle("on", saveData.settings.vibration);
 
-        syncHomePlnButtons();
+        syncHomeCoinButtons();
       }
 
       function syncHud() {
@@ -2096,11 +1974,15 @@
         comboValEl.textContent = `x${combo}`;
         lifeValEl.textContent = String(livesInRun);
 
+        const activeNoAds = hasActiveNoAds();
         const inClimb = gameState === "climb" || gameState === "revive";
         scorePillEl.style.display = inClimb ? "inline-flex" : "none";
         lifePillEl.style.display = inClimb ? "inline-flex" : "none";
         shieldPillEl.style.display = hasShield ? "inline-flex" : "none";
-        noAdsBadgeEl.style.display = saveData.noAds ? "inline-flex" : "none";
+        noAdsBadgeEl.style.display = activeNoAds ? "inline-flex" : "none";
+        if (activeNoAds) {
+          noAdsBadgeEl.textContent = `✨ Bez reklam (${formatRemainingNoAds()})`;
+        }
 
         hudHomeBtn.classList.toggle("hidden", !inClimb);
         progressWrapEl.classList.toggle("active", gameState === "climb");
@@ -2126,7 +2008,7 @@
         mapsRoundBtn.classList.toggle("hidden", !inLobby);
         lobbyHintEl.classList.toggle("hidden", !(inLobby && saveData.settings.hints));
 
-        const showHouseAd = !saveData.noAds && inLobby && !activeShopTab;
+        const showHouseAd = !activeNoAds && inLobby && !activeShopTab;
         houseAdBannerEl.classList.toggle("visible", showHouseAd);
 
         homeOverlayEl.classList.toggle("open", gameState === "home");
@@ -2321,7 +2203,6 @@
           const skin = GHOST_SKINS[previewSkinIndex] || GHOST_SKINS[0];
           const unlocked = saveData.unlockedSkins.includes(skin.id);
           const selected = saveData.selectedSkin === skin.id;
-          const isPln = Boolean(skin.plnPrice);
 
           shopTitleEl.textContent = "👻 SKLEP SKINÓW";
 
@@ -2346,13 +2227,11 @@
           nameEl.textContent = skin.name;
 
           const statusEl = document.createElement("div");
-          statusEl.className = `item-status ${selected ? "equipped" : (isPln && !unlocked ? "pln-price" : "")}`;
+          statusEl.className = `item-status ${selected ? "equipped" : (!unlocked ? "coin-price" : "")}`;
           if (selected) {
             statusEl.textContent = "✓ Założony";
           } else if (unlocked) {
             statusEl.textContent = "Kliknij, aby założyć";
-          } else if (isPln) {
-            statusEl.textContent = `Kup za ${skin.plnPrice}`;
           } else {
             statusEl.textContent = `Odblokuj za 🪙 ${skin.cost}`;
           }
@@ -2365,13 +2244,6 @@
               playTone(540, 760, 0.12, "sine", 0.08);
               syncHud();
               renderShopDrawer();
-            } else if (isPln) {
-              openPlnCheckout({
-                type: "skin",
-                id: skin.id,
-                name: `Skin: ${skin.name}`,
-                pricePln: skin.plnPrice
-              });
             } else if (saveData.coins >= skin.cost) {
               saveData.coins -= skin.cost;
               saveData.unlockedSkins.push(skin.id);
@@ -2496,16 +2368,16 @@
 
       buyNoAdsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (saveData.noAds) return;
-        openPlnCheckout({
-          type: "noAds",
-          id: "no_ads",
-          name: "Brak reklam w grze",
-          pricePln: NO_ADS_PLN
+        openCoinCheckout({
+          type: "noAds7d",
+          id: "no_ads_7d",
+          name: "Brak reklam na 7 dni",
+          desc: "brak reklam przez 7 dni",
+          cost: NO_ADS_COINS_COST
         });
       });
 
-      function handleHomePlnSkinClick(skinId, skinLabel) {
+      function handleHomeCoinSkinClick(skinId, skinLabel) {
         if (saveData.unlockedSkins.includes(skinId)) {
           saveData.selectedSkin = skinId;
           persistSave();
@@ -2513,22 +2385,23 @@
           syncHud();
           return;
         }
-        openPlnCheckout({
+        openCoinCheckout({
           type: "skin",
           id: skinId,
           name: `Skin: ${skinLabel}`,
-          pricePln: PLN_SKIN_PRICE
+          desc: `skina ${skinLabel}`,
+          cost: PREMIUM_GHOST_COINS_COST
         });
       }
 
       homeBuyAngelBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        handleHomePlnSkinClick("angel", "Anioł");
+        handleHomeCoinSkinClick("angel", "Anioł");
       });
 
       homeBuyDemonBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        handleHomePlnSkinClick("demon", "Demon");
+        handleHomeCoinSkinClick("demon", "Demon");
       });
 
       toggleSoundBtn.addEventListener("click", (e) => {
@@ -2630,7 +2503,7 @@
         lobbyTargetX = null;
         lobbyVelX = 0;
         syncHud();
-        if (!saveData.noAds && saveData.deathsCount > 0 && saveData.deathsCount % 10 === 0) {
+        if (!hasActiveNoAds() && saveData.deathsCount > 0 && saveData.deathsCount % 10 === 0) {
           openMilestoneAd();
         }
       }
@@ -3729,7 +3602,6 @@
         requestAnimationFrame(loop);
       }
 
-      verifyStripeReturnIfAny();
       syncHud();
       requestAnimationFrame(loop);
     })();
