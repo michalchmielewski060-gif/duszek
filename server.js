@@ -1,47 +1,71 @@
-import express from "express";
-import cors from "cors";
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
 
-const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = Number(process.env.PORT) || 8080;
+const ROOT_DIR = __dirname;
 
-const MONETARY_COSTS = {
-  no_ads_7d: 1250,
-  angel: 2500,
-  demon: 2500
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon"
 };
 
-app.use(cors());
-app.use(express.json());
-app.use(express.static("."));
+function sendFile(res, filePath) {
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Nie znaleziono pliku.");
+      return;
+    }
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, {
+      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Cache-Control": "no-store"
+    });
+    res.end(data);
+  });
+}
 
-app.post("/api/coins/purchase", (req, res) => {
-  const { itemId, coins } = req.body || {};
-  const currentCoins = Number(coins);
-  const cost = MONETARY_COSTS[itemId];
+const server = http.createServer((req, res) => {
+  const urlPath = (req.url || "/").split("?")[0];
 
-  if (!cost) {
-    return res.status(400).json({ ok: false, error: "Nieprawidłowy przedmiot." });
+  if (urlPath === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ ok: true }));
+    return;
   }
-  if (!Number.isFinite(currentCoins) || currentCoins < cost) {
-    return res.status(400).json({ ok: false, error: `Wymagane ${cost} monet.` });
+
+  let relPath = urlPath === "/" ? "/index.html" : urlPath;
+  const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, "");
+  let fullPath = path.join(ROOT_DIR, safePath);
+
+  if (!fullPath.startsWith(ROOT_DIR)) {
+    res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Brak dostępu.");
+    return;
   }
 
-  const remainingCoins = currentCoins - cost;
-  const noAdsUntil = itemId === "no_ads_7d" ? Date.now() + 7 * 24 * 60 * 60 * 1000 : null;
-
-  return res.json({
-    ok: true,
-    itemId,
-    cost,
-    remainingCoins,
-    noAdsUntil
+  fs.stat(fullPath, (err, stats) => {
+    if (!err && stats.isFile()) {
+      sendFile(res, fullPath);
+      return;
+    }
+    if (!err && stats.isDirectory()) {
+      sendFile(res, path.join(fullPath, "index.html"));
+      return;
+    }
+    sendFile(res, path.join(ROOT_DIR, "index.html"));
   });
 });
 
-app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, payments: "coins_only" });
-});
-
-app.listen(PORT, () => {
-  console.log(`Serwer gry Duszek 2.5D działa na porcie ${PORT} (tylko monety, bez Stripe/PLN)`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Serwer Ghost Climb działa na porcie ${PORT}`);
 });
