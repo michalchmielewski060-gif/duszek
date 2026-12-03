@@ -107,33 +107,6 @@
       background: rgba(20, 83, 45, 0.45);
     }
 
-    .home-hud-btn {
-      pointer-events: auto;
-      background: rgba(30, 41, 59, 0.88);
-      backdrop-filter: blur(12px);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .home-hud-btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(125, 211, 252, 0.55);
-    }
-
-    .home-hud-btn.hidden {
-      display: none;
-    }
-
     .boost-btn {
       pointer-events: auto;
       background: linear-gradient(135deg, #f97316, #eab308);
@@ -727,6 +700,17 @@
       cursor: pointer;
     }
 
+    .btn-home-after-death {
+      background: rgba(15, 23, 42, 0.9);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .lobby-hint {
       position: fixed;
       top: 72px;
@@ -841,6 +825,8 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
+      text-decoration: none;
+      text-align: center;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
@@ -1104,7 +1090,6 @@
       </div>
 
       <div class="hud-actions-cluster">
-        <button class="home-hud-btn hidden" id="hudHomeBtn" title="Wróć na ekran główny">🏠 Ekran główny</button>
         <button class="boost-btn hidden" id="boost150Btn" title="Podleć +150 stopni w górę za 200 monet">
           🚀 PODLOT +150 • 200 🪙
         </button>
@@ -1140,6 +1125,8 @@
         <button class="home-sec-btn" id="homeSettingsBtn">⚙️ USTAWIENIA</button>
         <button class="home-sec-btn" id="homeLobbyBtn">🌳 DRZEWO / LOBBY</button>
       </div>
+
+      <a class="home-sec-btn" href="./install.html">⬇️ STRONA INSTALACJI (PWA)</a>
 
       <div class="home-noads-box">
         <div class="home-noads-info">
@@ -1265,6 +1252,7 @@
       <div class="revive-actions">
         <button class="btn-revive" id="revivePayBtn">♻️ ODRODŹ SIĘ • 150 🪙</button>
         <button class="btn-giveup" id="reviveGiveUpBtn">Wróć do lobby</button>
+        <button class="btn-home-after-death" id="reviveHomeBtn">🏠 Ekran główny</button>
       </div>
     </div>
   </div>
@@ -1616,7 +1604,6 @@
       const lifeValEl = document.getElementById("lifeVal");
       const shieldPillEl = document.getElementById("shieldPill");
       const noAdsBadgeEl = document.getElementById("noAdsBadge");
-      const hudHomeBtn = document.getElementById("hudHomeBtn");
       const boost150Btn = document.getElementById("boost150Btn");
       const progressWrapEl = document.getElementById("progressWrap");
       const progressFillEl = document.getElementById("progressFill");
@@ -1637,6 +1624,7 @@
       const reviveDescEl = document.getElementById("reviveDesc");
       const revivePayBtn = document.getElementById("revivePayBtn");
       const reviveGiveUpBtn = document.getElementById("reviveGiveUpBtn");
+      const reviveHomeBtn = document.getElementById("reviveHomeBtn");
 
       const homeOverlayEl = document.getElementById("homeOverlay");
       const homePlayBtn = document.getElementById("homePlayBtn");
@@ -1998,7 +1986,6 @@
           noAdsBadgeEl.textContent = `✨ Bez reklam (${formatRemainingNoAds()})`;
         }
 
-        hudHomeBtn.classList.toggle("hidden", !inClimb);
         progressWrapEl.classList.toggle("active", gameState === "climb");
         boost150Btn.classList.toggle("hidden", gameState !== "climb");
         boost150Btn.disabled = gameState !== "climb" || saveData.coins < BOOST_COST;
@@ -2017,17 +2004,17 @@
           progressFillEl.style.boxShadow = "0 0 16px rgba(74, 222, 128, 0.55)";
         }
 
-        const inLobby = gameState === "lobby";
-        skinsRoundBtn.classList.toggle("hidden", !inLobby);
-        mapsRoundBtn.classList.toggle("hidden", !inLobby);
-        lobbyHintEl.classList.toggle("hidden", !(inLobby && saveData.settings.hints));
+        const allowShops = gameState === "lobby";
+        skinsRoundBtn.classList.toggle("hidden", !allowShops);
+        mapsRoundBtn.classList.toggle("hidden", !allowShops);
+        lobbyHintEl.classList.toggle("hidden", !(allowShops && saveData.settings.hints));
 
-        const showHouseAd = !activeNoAds && inLobby && !activeShopTab;
+        const showHouseAd = !activeNoAds && allowShops && !activeShopTab;
         houseAdBannerEl.classList.toggle("visible", showHouseAd);
 
         homeOverlayEl.classList.toggle("open", gameState === "home");
 
-        if (!inLobby) {
+        if (!allowShops) {
           activeShopTab = null;
           shopDrawerEl.classList.remove("open");
         }
@@ -2343,23 +2330,6 @@
         }
       });
 
-      hudHomeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (score > saveData.bestScore) {
-          saveData.bestScore = score;
-          persistSave();
-        }
-        startedRun = false;
-        hasShield = false;
-        boostVisualTimer = 0;
-        boostFlashAlpha = 0;
-        screenShake = 0;
-        jumpTilt = 0;
-        reviveModalEl.classList.remove("open");
-        gameState = "home";
-        syncHud();
-      });
-
       homePlayBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         startClimbRun();
@@ -2454,6 +2424,7 @@
 
       skinsRoundBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (gameState !== "lobby") return;
         activeShopTab = activeShopTab === "skins" ? null : "skins";
         if (activeShopTab === "skins") {
           previewSkinIndex = Math.max(0, GHOST_SKINS.findIndex(s => s.id === saveData.selectedSkin));
@@ -2463,6 +2434,7 @@
 
       mapsRoundBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (gameState !== "lobby") return;
         activeShopTab = activeShopTab === "maps" ? null : "maps";
         renderShopDrawer();
       });
@@ -2496,6 +2468,22 @@
         ensureLevelsAhead(0);
         reviveModalEl.classList.remove("open");
         playTone(380, 720, 0.18, "sine", 0.09);
+        syncHud();
+      }
+
+      function goToHomeAfterDeath() {
+        if (score > saveData.bestScore) {
+          saveData.bestScore = score;
+          persistSave();
+        }
+        startedRun = false;
+        hasShield = false;
+        boostVisualTimer = 0;
+        boostFlashAlpha = 0;
+        screenShake = 0;
+        jumpTilt = 0;
+        reviveModalEl.classList.remove("open");
+        gameState = "home";
         syncHud();
       }
 
@@ -2575,6 +2563,11 @@
       reviveGiveUpBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         returnToLobby();
+      });
+
+      reviveHomeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToHomeAfterDeath();
       });
 
       function executeBoost150() {
